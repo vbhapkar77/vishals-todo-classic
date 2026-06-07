@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vishal's Todos · Classic</title>
+    <meta
+      name="description"
+      content="The classic two-tier version: static frontend on Vercel, Node/Express server on Render, Postgres on Neon."
+    />
+    <meta property="og:title" content="Vishal's Todos · Classic" />
+    <meta
+      property="og:description"
+      content="Static frontend → Express server → Postgres."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__head">
+        <p class="app__chip">
+          <span class="app__chip-dot"></span>
+          Pattern B · Express + Neon · Render
+        </p>
+        <h1>
+          Vishal's <span class="title-accent">Todos</span>
+        </h1>
+        <p class="app__sub">
+          Same todos. Different backend. Static frontend on Vercel →
+          long-running Express server on Render → same Neon database.
+        </p>
+      </header>
+
+      <form class="add" id="add-form" autocomplete="off">
+        <input
+          type="text"
+          name="text"
+          id="add-input"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          required
+        />
+        <button type="submit" aria-label="Add todo">
+          <span>＋</span>
+        </button>
+      </form>
+
+      <nav class="filters" aria-label="Filter todos">
+        <button class="filter is-active" data-filter="all">
+          All <span class="filter__count" id="count-all">0</span>
+        </button>
+        <button class="filter" data-filter="active">
+          Active <span class="filter__count" id="count-active">0</span>
+        </button>
+        <button class="filter" data-filter="done">
+          Done <span class="filter__count" id="count-done">0</span>
+        </button>
+      </nav>
+
+      <section class="list-wrap">
+        <ul class="list" id="list" aria-live="polite"></ul>
+
+        <div class="state state--loading" id="state-loading">
+          <div class="spinner"></div>
+          <p id="loading-msg">Loading your todos…</p>
+        </div>
+
+        <div class="state state--warming" id="state-warming" hidden>
+          <div class="spinner"></div>
+          <p class="state__title">Waking up the server…</p>
+          <p class="state__sub">
+            Render's free tier sleeps after 15 min of idle. This usually takes
+            20–40 seconds on the first request.
+          </p>
+        </div>
+
+        <div class="state state--empty" id="state-empty" hidden>
+          <div class="state__icon">✦</div>
+          <p class="state__title" id="empty-title">All clear.</p>
+          <p class="state__sub" id="empty-sub">Add your first todo above to get started.</p>
+        </div>
+
+        <div class="state state--error" id="state-error" hidden>
+          <div class="state__icon">⚠</div>
+          <p class="state__title">Couldn't reach the server.</p>
+          <p class="state__sub" id="error-msg">Check your connection and try again.</p>
+          <button class="btn btn--ghost" id="retry-btn">Retry</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Frontend on <strong>Vercel</strong> · API on
+        <strong>Render</strong> · DB on <strong>Neon</strong> ·
+        <a href="https://github.com/vbhapkar77/vishals-todo-api" target="_blank" rel="noopener">backend repo</a>
+      </p>
+    </footer>
+
+    <template id="todo-template">
+      <li class="todo">
+        <label class="todo__check">
+          <input type="checkbox" />
+          <span class="todo__box" aria-hidden="true"></span>
+        </label>
+        <span class="todo__text"></span>
+        <button class="todo__delete" aria-label="Delete todo">×</button>
+      </li>
+    </template>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
